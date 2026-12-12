@@ -143,7 +143,7 @@ curl "http://localhost:16743/query?q=token"</code></pre></div>
 </div></section>
 
 <section id="results"><div class="w">
-<h2>Measured results, ties and losses included</h2>
+<h2>Measured results</h2>
 <h3 style="margin-top:1.5rem">T²-RAGBench: the best published search scores we know of</h3>
 <p>T²-RAGBench asks 23,088 questions about financial reports. FastMemory 0.4.13 ranks the right page higher than any entry on the public leaderboard, on all three subsets, without embeddings or a reranker.</p>
 <div class="scroll"><table class="bench">
@@ -177,17 +177,6 @@ curl "http://localhost:16743/query?q=token"</code></pre></div>
 <tr><th scope="row">FiQA, finance</th><td>57,638</td><td>0.248</td><td>0.218</td><td>0.245 (tie)</td></tr>
 </tbody></table></div>
 <p class="mute">These compare FastMemory with keyword search. Embedding models and rerankers were not part of the test. Run it yourself with the <a href="benchmarks/passage_search.py">benchmark script</a>, or see the <a href="benchmarks/passage_search_0.4.12.json">full results</a>.</p>
-<h3 style="margin-top:2.75rem">LongMemEval-S: finding past conversations</h3>
-<p>Each of the 470 questions needs one or more sessions from a long chat history. FastMemory 0.4.13 put every needed session in its top five 86.2% of the time, ahead of BM25 but behind systems that use embedding models.</p>
-<div class="scroll"><table class="bench">
-<caption>Share of questions with every needed session in the top five (recall_all@5). Higher is better.</caption>
-<thead><tr><th scope="col">System</th><th scope="col">Score</th><th scope="col">Uses</th></tr></thead><tbody>
-<tr><th scope="row"><a href="https://github.com/garrytan/gbrain-evals/blob/main/docs/benchmarks/2026-12-05-readme-refresh-v060806-longmemeval.md">gbrain 0.60.806</a></th><td>94.9%</td><td>Embeddings and a reranker</td></tr>
-<tr><th scope="row"><a href="https://github.com/meridian21lab/cogito-mem/pull/10">cogito-mem</a></th><td>91.3%</td><td>Embeddings and keywords</td></tr>
-<tr><th scope="row">FastMemory 0.4.13</th><td><b>86.2%</b></td><td>No AI model</td></tr>
-<tr><th scope="row">BM25, our run</th><td>83.6%</td><td>No AI model</td></tr>
-</tbody></table></div>
-<p class="mute">Self-reported: we ran FastMemory and BM25 ourselves, and the other scores are their authors’ own. FastMemory’s lead over BM25 is significant (p = 0.03, exact paired McNemar test), but this BM25 has no stemming, and only FastMemory was given the session dates. See the <a href="benchmarks/longmemeval_s.py">script</a> and <a href="benchmarks/longmemeval_s_0.4.13.json">full results</a>.</p>
 <h3 style="margin-top:2.75rem">BEAM: early results on long conversations</h3>
 <p>BEAM tests whether an agent can answer questions about very long conversation histories. In a small run of 20 questions per size, FastMemory scored higher than Hindsight’s published results at 100K and 500K tokens, level at 1M and lower at 10M.</p>
 <div class="scroll"><table class="bench">
