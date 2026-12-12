@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FastMemory: graph memory for AI agents, without embeddings</title>
+<meta name="description" content="FastMemory turns text into a graph of functions, data, access rules and events that agents can query. A Rust core with Python bindings, a CLI, a REST API and an MCP server. MIT licensed.">
+<meta property="og:title" content="FastMemory">
+<meta property="og:description" content="Graph memory for AI agents, without embeddings. Rust, Python, CLI, REST and MCP.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 9 23 12 13 24z' fill='none' stroke='%230b6e69' stroke-width='3'/%3E%3Ccircle cx='9' cy='9' r='5' fill='%230b6e69'/%3E%3Ccircle cx='23' cy='12' r='4' fill='%23c2571a'/%3E%3Ccircle cx='13' cy='24' r='4' fill='%236a4fc0'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:#f5f8f7;--panel:#fff;--ink:#12211f;--mute:#52635f;--line:#d3dedb;--accent:#0b6e69;--on:#fff;
+--fn:#0b6e69;--data:#9a6a00;--access:#6a4fc0;--event:#b8471a;--win:#0b6e69;--winbg:#dcefec;--loss:#a33a12;--lossbg:#f9e5dc;--code:#eaf0ee}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1716;--panel:#152120;--ink:#e4eeeb;--mute:#9db0ab;--line:#2a3b38;--accent:#5cc9bf;--on:#08201e;
+--fn:#5cc9bf;--data:#e0b04c;--access:#b3a0f5;--event:#f09468;--win:#7fdcd2;--winbg:#173a36;--loss:#f5a582;--lossbg:#43251a;--code:#1b2a28}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:70rem;margin:0 auto;padding:0 1.25rem}
+a{color:var(--accent);text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--panel);padding:.5rem 1rem;z-index:9}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+header .w{display:flex;align-items:center;gap:1.5rem;min-height:3.75rem}
+.brand{font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none;margin-right:auto}
+nav{display:flex;gap:1.35rem}nav a{color:var(--ink);text-decoration:none;font-size:.96rem;padding:.4rem 0}nav a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.3rem,5.2vw,3.7rem);letter-spacing:-.03em;font-weight:750}
+h2{font-size:clamp(1.65rem,3vw,2.2rem);letter-spacing:-.02em}
+h3{font-size:1.12rem}
+p{margin:.7rem 0;max-width:65ch}
+section{padding:4.25rem 0;border-top:1px solid var(--line)}
+.hero{border:0;padding:4rem 0 4.5rem}
+.hero .w,.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:3.25rem;align-items:center}
+.split{align-items:start;margin-top:2rem}
+.lead{font-size:1.2rem;color:var(--mute);margin:1.2rem 0 1.6rem}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-block;padding:.68rem 1.15rem;border-radius:6px;border:1px solid var(--accent);text-decoration:none;font-weight:600}
+.btn.p{background:var(--accent);color:var(--on)}
+figure{margin:0;min-width:0}
+figure svg{width:100%;height:auto;display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+figcaption{font-size:.92rem;color:var(--mute);margin-top:.7rem}
+svg text{font:600 13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--ink)}
+svg .k{font:500 12px system-ui,sans-serif;fill:var(--mute)}
+svg .e{stroke:var(--mute);stroke-width:1.5;opacity:.6;fill:none}
+svg .hull{fill:var(--code);stroke:var(--line)}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.9rem 3.25rem;margin:2rem 0 0}
+.feat dt{font-weight:700}.feat dd{margin:.25rem 0 0;color:var(--mute)}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em}
+:not(pre)>code{background:var(--code);padding:.1em .35em;border-radius:4px;overflow-wrap:anywhere}
+pre{margin:0;padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow-x:auto;line-height:1.55;tab-size:4}
+.snip{position:relative;margin:1rem 0}
+.copy{position:absolute;top:.5rem;right:.5rem;font:600 .8rem system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:.35rem .65rem;cursor:pointer}
+.snip pre{padding-top:2.7rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:1.8rem;border-bottom:1px solid var(--line)}
+.tabs button{font:600 1rem system-ui,sans-serif;color:var(--mute);background:none;border:0;border-bottom:3px solid transparent;padding:.65rem .9rem;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--accent)}
+.panel{padding-top:.8rem}
+.scroll{overflow-x:auto;margin:1.6rem 0 1rem}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+caption{text-align:left;color:var(--mute);font-size:.95rem;padding-bottom:.6rem}
+th,td{text-align:left;padding:.7rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:.92rem;border-bottom:2px solid var(--line)}
+tbody th{font-weight:600}
+.bench td,.bench thead tr:last-child th:not(:first-child){white-space:nowrap}
+.r{display:inline-block;font-size:.85rem;font-weight:700;padding:.1rem .5rem;border-radius:4px}
+.r.win{background:var(--winbg);color:var(--win)}.r.loss{background:var(--lossbg);color:var(--loss)}.r.tie{color:var(--mute);padding-left:0;font-weight:500}
+.note{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:1.15rem 1.35rem;margin-top:2rem}
+.note p{margin:.45rem 0}
+.mute{color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mute);font-size:.96rem}
+footer .w{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem}
+@media(max-width:820px){.hero .w,.split,.feat{grid-template-columns:minmax(0,1fr)}.hero{padding:2.5rem 0 3rem}section{padding:3.1rem 0}
+header{position:static}header .w{flex-wrap:wrap;gap:.1rem 1.1rem;padding-top:.6rem;padding-bottom:.5rem}.brand{width:100%}nav{flex-wrap:wrap;gap:0 1.1rem}html{scroll-padding-top:1rem}}
+@media(max-width:620px){.plug thead{position:absolute;left:-9999px}.plug,.plug tbody,.plug tr,.plug th,.plug td{display:block}.plug tr{padding:.9rem 0;border-bottom:1px solid var(--line)}.plug tbody th,.plug td{border:0;padding:.1rem 0}.plug td:nth-child(2){color:var(--mute)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="w">
+<a class="brand" href="#main">FastMemory</a>
+<nav aria-label="Main"><a href="#features">Features</a><a href="#install">Install</a><a href="#plugins">Plugins</a><a href="#results">Results</a><a href="https://github.com/FastBuilderAI">GitHub</a></nav>
+</div></header>
+<main id="main">
+<div class="hero"><div class="w">
+<div>
+<h1>Graph memory for AI agents, without embeddings</h1>
+<p class="lead">FastMemory turns text into a graph of functions, the data they touch, who may use them and what they trigger. Your agent asks a question and gets back the related block, not a loose chunk.</p>
+<div class="btns"><a class="btn p" href="#install">Install FastMemory</a><a class="btn" href="#results">See the results</a></div>
+<p class="mute">MIT licensed. Version 0.4.10 is on <a href="https://crates.io/crates/fastmemory">crates.io</a> and <a href="https://pypi.org/project/fastmemory/">PyPI</a>.</p>
+</div>
+<figure>
+<svg viewBox="0 0 560 390" role="img" aria-labelledby="gt gd"><title id="gt">A FastMemory graph for a login service</title><desc id="gd">Two blocks. Validate_Token connects to Role_Admin, User_Login and session_uuid. Revoke_Token connects to session_uuid and User_Logout. The shared session_uuid data links the two blocks.</desc>
+<rect class="hull" x="22" y="46" width="262" height="312" rx="26"/><rect class="hull" x="304" y="46" width="234" height="312" rx="26"/>
+<text class="k" x="42" y="32">Block: Validate_Token</text><text class="k" x="324" y="32">Block: Revoke_Token</text>
+<path class="e" d="M142 200 90 100M142 200 100 302M142 200 420 106M420 216 420 106M420 216 420 310"/>
+<circle cx="142" cy="200" r="23" fill="var(--fn)"/><text x="172" y="218">Validate_</text><text x="172" y="234">Token</text>
+<circle cx="90" cy="100" r="14" fill="var(--access)"/><text x="112" y="97">Role_Admin</text><text class="k" x="112" y="114">Access</text>
+<circle cx="100" cy="302" r="14" fill="var(--event)"/><text x="122" y="300">User_Login</text><text class="k" x="122" y="317">Event</text>
+<circle cx="420" cy="106" r="14" fill="var(--data)"/><text x="420" y="72" text-anchor="middle">session_uuid</text><text class="k" x="442" y="111">Data</text>
+<circle cx="420" cy="216" r="23" fill="var(--fn)"/><text x="452" y="213">Revoke_</text><text x="452" y="229">Token</text>
+<circle cx="420" cy="310" r="14" fill="var(--event)"/><text x="442" y="308">User_</text><text x="442" y="324">Logout</text><text class="k" x="398" y="314" text-anchor="end">Event</text>
+</svg>
+<figcaption>Simplified from the output of the command-line example below. Both functions touch <code>session_uuid</code>, so an agent can trace one to the other.</figcaption>
+</figure>
+</div></div>
+
+<section id="features"><div class="w">
+<h2>What you get</h2>
+<dl class="feat">
+<div><dt>A typed memory graph</dt><dd>Every node is a Component, Block, Function, Data, Access or Event, so agents can tell an action from the data it needs and the role it requires.</dd></div>
+<div><dt>Search that says how it matched</dt><dd>Each result reports its stage (exact, substring, stem or fuzzy), any spelling corrections, its term coverage and a confidence score.</dd></div>
+<div><dt>A signal for when to stop guessing</dt><dd>When nothing matches well enough, a <code>handoff</code> flag tells the agent to ask or look elsewhere.</dd></div>
+<div><dt>Tolerance for typos</dt><dd>“manger aproved” finds the passage about manager approval. Very short or badly misspelled words may still miss, and the result says so.</dd></div>
+<div><dt>Repeatable clustering</dt><dd>Built-in Louvain community detection groups related nodes. The same input gives the same blocks on every run.</dd></div>
+<div><dt>No embeddings to manage</dt><dd>Search uses words, stems and fuzzy matching. There is no embedding model or vector database to run.</dd></div>
+<div><dt>Small enough to embed</dt><dd>Turn off the default Rust features and you get the core with no network code and no async runtime.</dd></div>
+<div><dt>Telemetry only if you opt in</dt><dd>Nothing is sent unless you set a license key or <code>FASTMEMORY_TELEMETRY=1</code>.</dd></div>
+</dl>
+</div></section>
+
+<section id="install"><div class="w">
+<h2>Install and try it</h2>
+<p>Pick the interface that fits your stack. All of them use the same Rust engine.</p>
+<div class="tabs" role="tablist" aria-label="Interfaces">
+<button role="tab" id="t-py" aria-controls="p-py" aria-selected="true">Python</button>
+<button role="tab" id="t-rs" aria-controls="p-rs" aria-selected="false" tabindex="-1">Rust</button>
+<button role="tab" id="t-cli" aria-controls="p-cli" aria-selected="false" tabindex="-1">Command line</button>
+<button role="tab" id="t-mcp" aria-controls="p-mcp" aria-selected="false" tabindex="-1">MCP</button>
+<button role="tab" id="t-rest" aria-controls="p-rest" aria-selected="false" tabindex="-1">REST</button>
+</div>
+<div class="panel" role="tabpanel" id="p-py" aria-labelledby="t-py">
+<p>Python 3.9 or later. Prebuilt wheels cover Linux, macOS and Windows.</p>
+<div class="snip"><pre><code>pip install fastmemory</code></pre></div>
+<div class="snip"><pre><code>import json, fastmemory
+
+memory = fastmemory.SearchMemory([
+    ("Travel over $500 must be approved by a manager.", "policy.md"),
+    ("Expense reports are due within 30 days.", "policy.md"),
+])
+result = json.loads(memory.search("manger aproved", 5))
+
+result["stage"]             # "fuzzy"
+result["hits"][0]["text"]   # "Travel over $500 must be approved by a manager."</code></pre></div>
+<p>To build a graph from plain sentences, also install <code>nltk</code> and pass the concepts you care about. The first call downloads NLTK’s language data.</p>
+<div class="snip"><pre><code>graph = fastmemory.process_markdown(
+    "The auth service validates the session token. "
+    "The login page creates the session token.",
+    ["auth", "login"],
+)</code></pre></div>
+</div>
+<div class="panel" role="tabpanel" id="p-rs" aria-labelledby="t-rs">
+<p>Add the core library without the command line, server or telemetry.</p>
+<div class="snip"><pre><code>[dependencies]
+fastmemory = { version = "0.4", default-features = false }</code></pre></div>
+<div class="snip"><pre><code>use fastmemory::search::Memory;
+
+fn main() {
+    let docs = vec![
+        ("Travel over $500 must be approved by a manager.".to_string(), "policy.md".to_string()),
+        ("Expense reports are due within 30 days.".to_string(), "policy.md".to_string()),
+    ];
+    let result = Memory::from_documents(&amp;docs).search("manger aproved", 5);
+    println!("{}", result.hits[0].text);
+}</code></pre></div>
+</div>
+<div class="panel" role="tabpanel" id="p-cli" aria-labelledby="t-cli">
+<div class="snip"><pre><code>cargo install fastmemory</code></pre></div>
+<p>Tag the entities in a Markdown file, for example <code>memory.md</code>:</p>
+<div class="snip"><pre><code>The (Component Auth) service owns the (Block Login).
+
+(Function Validate_Token) reads (Data session_uuid), requires (Access Role_Admin) and fires (Event User_Login).
+
+(Function Revoke_Token) deletes (Data session_uuid) and fires (Event User_Logout).</code></pre></div>
+<p>Then build the graph, or ask it a question:</p>
+<div class="snip"><pre><code>fastmemory build memory.md
+fastmemory query memory.md token</code></pre></div>
+</div>
+<div class="panel" role="tabpanel" id="p-mcp" aria-labelledby="t-mcp">
+<p>The command-line tool includes a Model Context Protocol server that runs over stdio. It exposes one tool, <code>query_memory</code>, which returns the blocks that match a keyword or entity.</p>
+<div class="snip"><pre><code>fastmemory mcp memory.md</code></pre></div>
+</div>
+<div class="panel" role="tabpanel" id="p-rest" aria-labelledby="t-rest">
+<p>The command-line tool can also serve a graph over HTTP. Use <code>/query</code> to search and <code>/components</code> for the whole graph.</p>
+<div class="snip"><pre><code>fastmemory serve memory.md --port 16743
+curl "http://localhost:16743/query?q=token"</code></pre></div>
+<p>The server listens on all network interfaces and has no login of its own, so put a gateway in front of it before you expose it.</p>
+</div>
+</div></section>
+
+<section id="plugins"><div class="w">
+<h2>Packages, plugins and integrations</h2>
+<div class="scroll"><table class="plug">
+<thead><tr><th scope="col">Name</th><th scope="col">Works with</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://crates.io/crates/fastmemory">fastmemory crate</a></th><td>Rust</td><td>The core engine, plus the command line, REST and MCP servers.</td></tr>
+<tr><th scope="row"><a href="https://pypi.org/project/fastmemory/">fastmemory package</a></th><td>Python</td><td>Native bindings for search, graph building and clustering.</td></tr>
+<tr><th scope="row"><a href="https://github.com/FastBuilderAI/superfast">Superfast</a></th><td>Claude Code, Cursor, Codex, OpenCode, Gemini CLI</td><td>A skills library for coding agents, including a FastMemory skill for project knowledge.</td></tr>
+<tr><th scope="row"><a href="https://github.com/FastBuilderAI/safesemantics">SafeSemantics</a></th><td>MCP clients</td><td>AI security rules, organised as a FastMemory graph that agents can query.</td></tr>
+<tr><th scope="row"><a href="https://github.com/FastBuilderAI/buildright">BuildRight</a></th><td>MCP clients</td><td>Engineering standards such as OWASP and SOLID, organised as a FastMemory graph.</td></tr>
+<tr><th scope="row"><a href="https://github.com/mahabodi/mahabodi">MahaBodi</a></th><td>Rust, Python, Node.js, Java, .NET, Go</td><td>A decision engine for agents that uses FastMemory’s graph memory.</td></tr>
+<tr><th scope="row"><a href="https://github.com/FastBuilderAI/memory-template">Deployment templates</a></th><td>AWS, Azure, Google Cloud, OpenClaw</td><td>Starter guides and Python examples for nine industries, from finance to healthcare.</td></tr>
+</tbody></table></div>
+<p class="mute">The <code>fastmemory</code> package on npm is an unrelated project. For Node.js, use MahaBodi.</p>
+</div></section>
+
+<section id="results"><div class="w">
+<h2>Measured results, losses included</h2>
+<p>FastMemory’s clearest advantage is misspelled queries. With misspelled keywords it found the right passage in its top five 65.8% of the time, against 5.2% for BM25, the standard keyword-search baseline. On clean and keyword queries BM25 is level or ahead.</p>
+<div class="scroll"><table class="bench">
+<caption>Recall@5 on SQuAD v1.1 validation, FastMemory 0.4.10 against BM25 (<code>rank_bm25</code> Okapi). Higher is better.</caption>
+<thead>
+<tr><th scope="col" rowspan="2">Query style</th><th scope="colgroup" colspan="3">300 paragraphs, 600 questions</th><th scope="colgroup" colspan="3">2,000 paragraphs, 2,000 questions</th></tr>
+<tr><th scope="col">FastMemory</th><th scope="col">BM25</th><th scope="col">Result</th><th scope="col">FastMemory</th><th scope="col">BM25</th><th scope="col">Result</th></tr>
+</thead><tbody>
+<tr><th scope="row">Misspelled keywords</th><td><b>0.658</b></td><td>0.052</td><td><span class="r win">Win</span></td><td><b>0.499</b></td><td>0.015</td><td><span class="r win">Win</span></td></tr>
+<tr><th scope="row">Every long word misspelled</th><td><b>0.580</b></td><td>0.427</td><td><span class="r win">Win</span></td><td><b>0.436</b></td><td>0.330</td><td><span class="r win">Win</span></td></tr>
+<tr><th scope="row">One misspelled word</th><td>0.893</td><td>0.893</td><td><span class="r tie">No clear difference</span></td><td>0.825</td><td>0.829</td><td><span class="r tie">No clear difference</span></td></tr>
+<tr><th scope="row">Clean question</th><td>0.938</td><td>0.952</td><td><span class="r tie">No clear difference</span></td><td>0.903</td><td><b>0.919</b></td><td><span class="r loss">Loss</span></td></tr>
+<tr><th scope="row">Keywords only</th><td>0.808</td><td><b>0.843</b></td><td><span class="r loss">Loss</span></td><td>0.657</td><td><b>0.684</b></td><td><span class="r loss">Loss</span></td></tr>
+</tbody></table></div>
+<p class="mute">Wins and losses are significant at p &lt; 0.01 on an exact paired McNemar test. The <a href="https://github.com/mahabodi/mahabodi/blob/main/research/bench_retrieval_fastmemory.py">benchmark script</a> and per-question results are public.</p>
+<h3 style="margin-top:2.75rem">BEAM: early results on long conversations</h3>
+<p>BEAM tests whether an agent can answer questions about very long conversation histories. In a small run of 20 questions per size, FastMemory scored higher than Hindsight’s published results at 100K and 500K tokens, level at 1M and lower at 10M.</p>
+<div class="scroll"><table class="bench">
+<caption>BEAM accuracy in the Agent Memory Benchmark harness. Higher is better.</caption>
+<thead><tr><th scope="col">History size</th><th scope="col">FastMemory, 20 questions</th><th scope="col">Hindsight, full question set</th></tr></thead><tbody>
+<tr><th scope="row">100K tokens</th><td>80.2%</td><td>73.4% (400 questions)</td></tr>
+<tr><th scope="row">500K tokens</th><td>74.6%</td><td>71.1% (700 questions)</td></tr>
+<tr><th scope="row">1M tokens</th><td>73.9%</td><td>73.9% (700 questions)</td></tr>
+<tr><th scope="row">10M tokens</th><td>58.2%</td><td>64.1% (200 questions)</td></tr>
+</tbody></table></div>
+<p class="mute">We ran the FastMemory tests ourselves in April 2026. They use far fewer questions than Hindsight’s, so they are not a ranking, and the final figures have not been independently reproduced or accepted on the leaderboard. See the <a href="https://github.com/hindsightai/agent-memory-benchmark/pull/8">open pull request</a> for the code and review, and <a href="https://github.com/hindsightai/agent-memory-benchmark/tree/HEAD/outputs/beam/hindsight/single-query">Hindsight’s published runs</a>.</p>
+<div class="split">
+<div><h3>Speed</h3><p>On an Apple M2 Pro, the median query took 0.05 ms over 300 paragraphs and 0.15 ms over 2,000. Misspelled keywords took 0.5 to 1.7 ms.</p></div>
+<div><h3>In production</h3><p>A private deployment serves summaries of 444,789 PubChem compounds from 0.91 GB of PostgreSQL storage. The service itself uses 78 to 89 MB of memory. Because the deployment is private, these figures can’t be checked independently.</p></div>
+</div>
+<div class="note"><h3>State-of-the-art claims are being re-tested</h3>
+<p>Earlier FastMemory results, including the matrix on <a href="https://huggingface.co/fastbuilderai">Hugging Face</a> covering FinanceBench, FRAMES and LexGLUE, have been withdrawn until they can be reproduced. That includes the 100% score at 10M tokens, which came from a synthetic test and not from BEAM itself. Please don’t cite them as verified.</p>
+<p>A pre-registered clustering benchmark against Leiden, Infomap and Louvain is under way. New results will be added here as they are verified, whether they are wins or losses.</p></div>
+</div></section>
+</main>
+<footer><div class="w"><span>FastMemory by <a href="https://fastbuilder.ai">FastBuilder.AI</a>, MIT licensed</span><a href="https://github.com/FastBuilderAI">GitHub organisation</a><a href="https://huggingface.co/fastbuilderai">Hugging Face</a></div></footer>
+<script>
+(function(){
+var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+function pick(t,f){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(f)t.focus()}
+tabs.forEach(function(t,i){t.onclick=function(){pick(t)};t.onkeydown=function(e){var n=tabs.length,j={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];if(j!==undefined){e.preventDefault();pick(tabs[j],true)}}});
+pick(tabs[0]);
+if(navigator.clipboard)document.querySelectorAll('.snip').forEach(function(s){var b=document.createElement('button');b.className='copy';b.type='button';b.textContent='Copy';
+b.onclick=function(){navigator.clipboard.writeText(s.querySelector('code').textContent).then(function(){b.textContent='Copied'},function(){b.textContent='Copy failed'}).then(function(){setTimeout(function(){b.textContent='Copy'},1600)})};s.appendChild(b)});
+})();
+</script>
+</body>
+</html>
