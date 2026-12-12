@@ -113,6 +113,15 @@
 <p>Then add a line to your agent’s instructions file, such as <code>CLAUDE.md</code>:</p>
 <div class="snip"><pre><code>When writing or reviewing code, search buildright.md for the rules that apply and follow them.</code></pre></div></div>
 </div>
+<h3 style="margin-top:2.75rem">Look up rules through MCP</h3>
+<p>BuildRight includes a Model Context Protocol server, so an agent can find a rule by ID or keyword without reading the whole file. It needs Python 3.10 or later.</p>
+<div class="snip"><pre><code>git clone https://github.com/FastBuilderAI/buildright
+cd buildright
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt</code></pre></div>
+<p>To add it to Claude Code, run this from the same folder:</p>
+<div class="snip"><pre><code>claude mcp add --scope user buildright -- "$PWD/.venv/bin/python" "$PWD/mcp_server.py"</code></pre></div>
+<p>Then ask, for example: “Look up OWASP_A01 in BuildRight and review this endpoint against it.” For Claude Desktop and Cursor, see the <a href="https://github.com/FastBuilderAI/buildright/blob/main/INSTALL.md">installation guide</a>. These commands are for macOS and Linux.</p>
 <div class="note"><h3>What it does and doesn’t do</h3>
 <p>BuildRight gives your agent guidance. It doesn’t analyse code by itself, and following it doesn’t make a project compliant with OWASP, GDPR or any other standard.</p>
 <p>Keep using code review, tests and security scanners alongside it.</p></div>
