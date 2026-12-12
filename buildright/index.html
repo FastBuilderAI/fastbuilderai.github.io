@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BuildRight: engineering standards for AI coding agents</title>
+<meta name="description" content="Open-source engineering rules for AI coding agents, drawn from OWASP, CWE, SOLID and the Twelve-Factor App.">
+<meta property="og:title" content="BuildRight">
+<meta property="og:description" content="Open-source engineering rules for AI coding agents, drawn from OWASP, CWE, SOLID and the Twelve-Factor App.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='7' fill='%23a5431a'/%3E%3Cpath d='M9 17l5 5 9-11' fill='none' stroke='white' stroke-width='3.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="build">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="w">
+<a class="brand" href="#main">BuildRight</a>
+<nav aria-label="Main"><a href="#rules">Rules</a><a href="#use">Use it</a><a href="https://github.com/FastBuilderAI/buildright">GitHub</a><a href="../">FastMemory</a></nav>
+</div></header>
+<main id="main">
+<div class="hero"><div class="w">
+<div>
+<h1>Engineering standards your coding agent can follow</h1>
+<p class="lead">BuildRight puts rules from OWASP, CWE, SOLID and the Twelve-Factor App into one file. Your agent can check code against named rules, so you don’t have to write them all out yourself.</p>
+<div class="btns"><a class="btn p" href="#rules">Browse the rules</a><a class="btn" href="#use">Use it with your agent</a></div>
+</div>
+<div class="card">
+<h2>Example: broken access control</h2>
+<dl><dt>What the rule says</dt><dd>Apply least privilege throughout the application. Deny by default, and only allow access based on explicit roles and context.</dd>
+<dt>When it applies</dt><dd>Whenever code gives access to a resource.</dd>
+<dt>Rule</dt><dd><code>OWASP_A01_BROKEN_ACCESS_CONTROL</code></dd></dl>
+</div>
+</div></div>
+
+<section id="rules"><div class="w">
+<h2>44 rules from established standards</h2>
+<p>Open a standard, or search across all of them.</p>
+<div id="finder" hidden><label class="find" for="q">Search the rules</label><input type="search" id="q" placeholder="For example: injection" autocomplete="off"><p class="count" id="count" role="status"></p></div>
+<div id="list">
+<details><summary>Twelve-Factor App <span>(12 rules)</span></summary>
+<ul class="rules">
+<li><b>Maintain one repo</b><p>Use one codebase tracked in revision control; many deploys. Each app should reside in a single repository and never share code with other apps (use libraries instead).</p><code>FACTOR_1_CODEBASE</code></li>
+<li><b>Explicit expose deps</b><p>Explicitly declare and isolate dependencies. Never rely on the implicit existence of system-wide packages. Use dependency managers (e.g., pip, npm, gems).</p><code>FACTOR_2_DEPENDENCIES</code></li>
+<li><b>Store env vars</b><p>Store configuration in the environment. Separate config and code; use environment variables for resource handles and credentials.</p><code>FACTOR_3_CONFIG</code></li>
+<li><b>Treat as resources</b><p>Treat backing services as attached resources. Any service should be swappable by changing the resource handle (e.g., DB switch from local to RDS).</p><code>FACTOR_4_BACKING_SERVICES</code></li>
+<li><b>Separate stages</b><p>Strictly separate build, release, and run stages. Build turns code into an executable bundle; release combines bundle with config; run executes the release.</p><code>FACTOR_5_BUILD_RELEASE_RUN</code></li>
+<li><b>Execute stateless</b><p>Execute the app as one or more stateless processes. Share nothing; store persistent data in a stateful backing service (e.g., Redis, DB).</p><code>FACTOR_6_PROCESSES</code></li>
+<li><b>Export services via port</b><p>Export services via port binding. The app is completely self-contained; do not rely on runtime injection of webservers (e.g., use an internal webserver).</p><code>FACTOR_7_PORT_BINDING</code></li>
+<li><b>Scale via process</b><p>Scale out via the process model. Each process type should be independently scaleable; use workers for background tasks.</p><code>FACTOR_8_CONCURRENCY</code></li>
+<li><b>Maximize robustness</b><p>Maximize robustness with fast startup and graceful shutdown. Processes should start in seconds and shut down cleanly when receiving signals (SIGTERM).</p><code>FACTOR_9_DISPOSABILITY</code></li>
+<li><b>Minimize gap</b><p>Keep development, staging, and production as similar as possible. Use the same backing services and minimize gaps between environments.</p><code>FACTOR_10_DEV_PROD_PARITY</code></li>
+<li><b>Treat as streams</b><p>Treat logs as event streams. Do not write to local files; write to stdout for external aggregation (e.g., ELK, Splunk).</p><code>FACTOR_11_LOGS</code></li>
+<li><b>Run one off tasks</b><p>Run admin/management tasks as one-off processes. Run scripts inside the release environment (e.g., database migrations).</p><code>FACTOR_12_ADMIN_PROCESSES</code></li>
+</ul></details>
+<details><summary>SOLID and clean code <span>(10 rules)</span></summary>
+<ul class="rules">
+<li><b>Enforce SRP</b><p>Single Responsibility Principle: A class should have one reason to change. Decouple logic into specialized components.</p><code>SOLID_SRP</code></li>
+<li><b>Enforce OCP</b><p>Open-Closed Principle: Open for extension, closed for modification. Use interfaces and abstraction layers.</p><code>SOLID_OCP</code></li>
+<li><b>Enforce LSP</b><p>Liskov Substitution Principle: Objects of a superclass should be replaceable with objects of its subclasses without breaking the application.</p><code>SOLID_LSP</code></li>
+<li><b>Enforce ISP</b><p>Interface Segregation Principle: No client should be forced to depend on methods it does not use. Clients should not be forced to implement interfaces they don&#x27;t use.</p><code>SOLID_ISP</code></li>
+<li><b>Enforce DIP</b><p>Dependency Inversion Principle: Depend on abstractions, not concretions. Use dependency injection repositories.</p><code>SOLID_DIP</code></li>
+<li><b>Avoid repetition</b><p>Don&#x27;t Repeat Yourself: Eliminate code duplication. Consolidation of logic ensures a single source of truth.</p><code>CLEAN_DRY</code></li>
+<li><b>Simplify complexity</b><p>Keep It Simple, Stupid: Avoid over-engineering. Simplicity is the ultimate sophistication in software engineering.</p><code>CLEAN_KISS</code></li>
+<li><b>Defer over engineering</b><p>You Ain&#x27;t Gonna Need It: Implement features only when needed, not when you foresee needing them. Focus on current requirements.</p><code>CLEAN_YAGNI</code></li>
+<li><b>Leave better code</b><p>Leave the code cleaner than you found it. Refactor continuously as you work on features to prevent technical debt accumulation.</p><code>CLEAN_BOY_SCOUT</code></li>
+<li><b>Use self documenting names</b><p>Names should be descriptive and unambiguous. Avoid short, cryptic labels; prefer readable, intent-revealing names.</p><code>CLEAN_MEANINGFUL_NAMES</code></li>
+</ul></details>
+<details><summary>OWASP Top 10 (2021 edition) <span>(10 rules)</span></summary>
+<ul class="rules">
+<li><b>Enforce least privilege</b><p>The principle of least privilege should be implemented throughout the application. Deny by default and only allow access based on explicit roles and context.</p><code>OWASP_A01_BROKEN_ACCESS_CONTROL</code></li>
+<li><b>Protect sensitive data</b><p>Apply cryptographic controls to data at rest and in transit. Use strong algorithms (e.g., AES-256-GCM, SHA-256) and ensure proper key management.</p><code>OWASP_A02_CRYPTOGRAPHIC_FAILURES</code></li>
+<li><b>Sanitize input</b><p>Use parameterized queries and strongly typed APIs to prevent Injection attacks. Sanitize and validate all user-supplied input before use in sensitive operations.</p><code>OWASP_A03_INJECTION</code></li>
+<li><b>Secure by design</b><p>Use threat modeling, secure design patterns, and reference architectures to build a secure foundational structure.</p><code>OWASP_A04_INSECURE_DESIGN</code></li>
+<li><b>Harden infrastructure</b><p>Ensure all software stacks are properly configured—remove default passwords, disable unnecessary services, and maintain secure environment settings.</p><code>OWASP_A05_SECURITY_MISCONFIG</code></li>
+<li><b>Update dependencies</b><p>Continuously scan for and update outdated or vulnerable third-party components (SCA) and libraries to reduce attack surface.</p><code>OWASP_A06_VULNERABLE_COMPONENTS</code></li>
+<li><b>Secure authentication</b><p>Implement robust multi-factor authentication (MFA) and secure identity management to protect user accounts from credential stuffing.</p><code>OWASP_A07_IDENTIFICATION_FAILURES</code></li>
+<li><b>Verify data integrity</b><p>Verify the integrity of software updates, critical data, and CI/CD pipelines through digital signatures and non-repudiation mechanisms.</p><code>OWASP_A08_INTEGRITY_FAILURES</code></li>
+<li><b>Monitor and alert</b><p>Log all critical security events, such as failed authentication attempts and access control failures. Implement real-time alerting to enable rapid incident response.</p><code>OWASP_A09_LOGGING_FAILURES</code></li>
+<li><b>Restrict remote req</b><p>Prevent Screen-Side Request Forgery by implementing allow-lists for network domains and validating all URLs provided by clients.</p><code>OWASP_A10_SSRF</code></li>
+</ul></details>
+<details><summary>CWE Top 25 (10 of the 25) <span>(10 rules)</span></summary>
+<ul class="rules">
+<li><b>Avoid shell commands</b><p>The software constructs all or part of an OS command using externally-influenced input, but it does not neutralize or incorrectly neutralizes special elements.</p><code>CWE_78_OS_COMMAND_INJECTION</code></li>
+<li><b>Output encoding</b><p>The software does not neutralize or incorrectly neutralizes user-controllable input before it is placed in output that is used as a web page that is served to other users.</p><code>CWE_79_XSS</code></li>
+<li><b>Use prepared statements</b><p>The software constructs all or part of an SQL command using externally-influenced input, but it does not neutralize or incorrectly neutralizes special elements.</p><code>CWE_89_SQL_INJECTION</code></li>
+<li><b>Check index bounds</b><p>The software reads data past the end, or before the beginning, of the intended buffer. This can allow attackers to read sensitive information or cause a crash.</p><code>CWE_125_OUT_OF_BOUNDS_READ</code></li>
+<li><b>Use safe arithmetic</b><p>The software performs a calculation that can produce an integer overflow or wraparound, when the logic expects a smaller value.</p><code>CWE_190_INTEGER_OVERFLOW</code></li>
+<li><b>Mask sensitive info</b><p>Avoid intentional or unintentional exposure of sensitive information to an unauthorized actor via error messages or logs.</p><code>CWE_200_INFO_EXPOSURE</code></li>
+<li><b>Enforce strong auth</b><p>The software does not perform or incorrectly performs an authentication check when an actor attempts to access a resource.</p><code>CWE_287_IMPROPER_AUTH</code></li>
+<li><b>Manage memory lifecycle</b><p>Referencing memory after it has been freed can lead to arbitrary code execution or a crash. Ensure pointers are nullified after free.</p><code>CWE_416_USE_AFTER_FREE</code></li>
+<li><b>Restrict untrusted data</b><p>The application deserializes untrusted data without sufficiently verifying that the resulting data will be valid.</p><code>CWE_502_DESERIALIZATION</code></li>
+<li><b>Deny by default</b><p>The software does not perform an authorization check when an actor attempts to access a resource or perform an action.</p><code>CWE_862_MISSING_AUTH</code></li>
+</ul></details>
+<details><summary>Logging and health checks <span>(2 rules)</span></summary>
+<ul class="rules">
+<li><b>Enforce structured logging</b><p>All application logs must be in JSON format and include trace_id, span_id, and service_name for distributed tracing.</p><code>ENT_01_LOGGING</code></li>
+<li><b>Implement liveness probes</b><p>Every microservice must expose a /health liveness probe and a /ready readiness probe for orchestrator integration.</p><code>ENT_02_HEALTH_CHECK</code></li>
+</ul></details>
+</div>
+<h3 style="margin-top:2.75rem">Starter rules for 130 technologies</h3>
+<p>The file also has 390 starter rules: three for each of 130 frameworks, platforms and practices, such as React, Django, Spring Boot, PostgreSQL, Kubernetes and GDPR. They cover structure, security and performance.</p>
+<p>They’re general prompts with the same wording for each technology, not detailed guidance. Replace the ones you rely on with your own team’s rules.</p>
+</div></section>
+
+<section id="use"><div class="w">
+<h2>Use it with your agent</h2>
+<div class="split">
+<div><h3>Claude Projects</h3>
+<ol class="steps"><li>Download <a href="https://github.com/FastBuilderAI/buildright/blob/main/buildright.md">buildright.md</a>, which holds every rule, and <a href="https://github.com/FastBuilderAI/buildright/blob/main/claude_plugin.md">claude_plugin.md</a>, which tells Claude how to use them.</li><li>Add both files to your project’s knowledge.</li><li>Ask Claude to review code against a rule, such as <code>OWASP_A01</code>.</li></ol></div>
+<div><h3>Coding agents</h3>
+<p>Save the rules in your repository:</p>
+<div class="snip"><pre><code>curl -O https://raw.githubusercontent.com/FastBuilderAI/buildright/main/buildright.md</code></pre></div>
+<p>Then add a line to your agent’s instructions file, such as <code>CLAUDE.md</code>:</p>
+<div class="snip"><pre><code>When writing or reviewing code, search buildright.md for the rules that apply and follow them.</code></pre></div></div>
+</div>
+<div class="note"><h3>What it does and doesn’t do</h3>
+<p>BuildRight gives your agent guidance. It doesn’t analyse code by itself, and following it doesn’t make a project compliant with OWASP, GDPR or any other standard.</p>
+<p>Keep using code review, tests and security scanners alongside it.</p></div>
+</div></section>
+
+<section><div class="w">
+<h2>Add your own standards</h2>
+<p>Rules are plain JSON or XML files in the <code>frameworks</code> folder. Add a file for your team’s standards, then run <code>generate.py</code> to rebuild <code>buildright.md</code>. It uses <a href="../">FastMemory</a> to group related rules into a graph.</p>
+<p><a href="https://github.com/FastBuilderAI/buildright">See the project on GitHub</a></p>
+</div></section>
+
+</main>
+<footer><div class="w"><span>BuildRight by <a href="https://fastbuilder.ai">FastBuilder.AI</a>, MIT licensed</span><a href="../">FastMemory</a><a href="../safesemantics/">SafeSemantics</a><a href="https://github.com/FastBuilderAI">GitHub organisation</a></div></footer>
+<script>
+(function(){
+var box=document.getElementById('q');if(!box)return;
+var groups=[].slice.call(document.querySelectorAll('#list details')),count=document.getElementById('count'),all=document.querySelectorAll('#list li').length;
+document.getElementById('finder').hidden=false;
+function show(){
+  var words=box.value.toLowerCase().split(/\s+/).filter(Boolean),n=0;
+  groups.forEach(function(g){
+    var head=g.querySelector('summary').textContent.toLowerCase(),hits=0;
+    g.querySelectorAll('li').forEach(function(li){
+      var t=head+' '+li.textContent.toLowerCase(),ok=words.every(function(w){return t.indexOf(w)>-1});
+      li.hidden=!ok;if(ok)hits++});
+    g.hidden=!hits;g.open=!!words.length&&hits>0;n+=hits});
+  count.textContent=!words.length?'':n?n+' of '+all+' rules match':'No rules match. Try a shorter or different word.';
+}
+box.addEventListener('input',show);show();
+})();
+</script>
+</body>
+</html>

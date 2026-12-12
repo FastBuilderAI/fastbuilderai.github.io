@@ -1,0 +1,56 @@
+name: BuildRight
+tagline: engineering standards for AI coding agents
+description: Open-source engineering rules for AI coding agents, drawn from OWASP, CWE, SOLID and the Twelve-Factor App.
+icon: a5431a
+theme: build
+repo: buildright
+other: safesemantics
+othername: SafeSemantics
+---
+<div class="hero"><div class="w">
+<div>
+<h1>Engineering standards your coding agent can follow</h1>
+<p class="lead">BuildRight puts rules from OWASP, CWE, SOLID and the Twelve-Factor App into one file. Your agent can check code against named rules, so you don’t have to write them all out yourself.</p>
+<div class="btns"><a class="btn p" href="#rules">Browse the rules</a><a class="btn" href="#use">Use it with your agent</a></div>
+</div>
+<div class="card">
+<h2>Example: broken access control</h2>
+<dl><dt>What the rule says</dt><dd>Apply least privilege throughout the application. Deny by default, and only allow access based on explicit roles and context.</dd>
+<dt>When it applies</dt><dd>Whenever code gives access to a resource.</dd>
+<dt>Rule</dt><dd><code>OWASP_A01_BROKEN_ACCESS_CONTROL</code></dd></dl>
+</div>
+</div></div>
+
+<section id="rules"><div class="w">
+<h2>{{own}} rules from established standards</h2>
+<p>Open a standard, or search across all of them.</p>
+<div id="finder" hidden><label class="find" for="q">Search the rules</label><input type="search" id="q" placeholder="For example: injection" autocomplete="off"><p class="count" id="count" role="status"></p></div>
+<div id="list">
+{{rules}}
+</div>
+<h3 style="margin-top:2.75rem">Starter rules for {{starters}} technologies</h3>
+<p>The file also has {{starter_rules}} starter rules: three for each of {{starters}} frameworks, platforms and practices, such as React, Django, Spring Boot, PostgreSQL, Kubernetes and GDPR. They cover structure, security and performance.</p>
+<p>They’re general prompts with the same wording for each technology, not detailed guidance. Replace the ones you rely on with your own team’s rules.</p>
+</div></section>
+
+<section id="use"><div class="w">
+<h2>Use it with your agent</h2>
+<div class="split">
+<div><h3>Claude Projects</h3>
+<ol class="steps"><li>Download <a href="https://github.com/FastBuilderAI/buildright/blob/main/buildright.md">buildright.md</a>, which holds every rule, and <a href="https://github.com/FastBuilderAI/buildright/blob/main/claude_plugin.md">claude_plugin.md</a>, which tells Claude how to use them.</li><li>Add both files to your project’s knowledge.</li><li>Ask Claude to review code against a rule, such as <code>OWASP_A01</code>.</li></ol></div>
+<div><h3>Coding agents</h3>
+<p>Save the rules in your repository:</p>
+<div class="snip"><pre><code>curl -O https://raw.githubusercontent.com/FastBuilderAI/buildright/main/buildright.md</code></pre></div>
+<p>Then add a line to your agent’s instructions file, such as <code>CLAUDE.md</code>:</p>
+<div class="snip"><pre><code>When writing or reviewing code, search buildright.md for the rules that apply and follow them.</code></pre></div></div>
+</div>
+<div class="note"><h3>What it does and doesn’t do</h3>
+<p>BuildRight gives your agent guidance. It doesn’t analyse code by itself, and following it doesn’t make a project compliant with OWASP, GDPR or any other standard.</p>
+<p>Keep using code review, tests and security scanners alongside it.</p></div>
+</div></section>
+
+<section><div class="w">
+<h2>Add your own standards</h2>
+<p>Rules are plain JSON or XML files in the <code>frameworks</code> folder. Add a file for your team’s standards, then run <code>generate.py</code> to rebuild <code>buildright.md</code>. It uses <a href="../">FastMemory</a> to group related rules into a graph.</p>
+<p><a href="https://github.com/FastBuilderAI/buildright">See the project on GitHub</a></p>
+</div></section>

@@ -1,0 +1,53 @@
+name: SafeSemantics
+tagline: security rules for AI agents
+description: An open-source set of {{total}} security rules for AI apps and agents, covering prompt injection, jailbreaks, data leaks, tool misuse and more.
+icon: 6a4fc0
+theme: safe
+repo: safesemantics
+other: buildright
+othername: BuildRight
+---
+<div class="hero"><div class="w">
+<div>
+<h1>Security rules your AI agent can read</h1>
+<p class="lead">SafeSemantics is an open-source set of {{total}} rules for spotting and stopping attacks on AI apps. Give it to your agent, or use it as a checklist for the system you’re building.</p>
+<div class="btns"><a class="btn p" href="#rules">Browse the rules</a><a class="btn" href="#use">Use it with your agent</a></div>
+</div>
+<div class="card">
+<h2>Example: tool call hijacking</h2>
+<dl><dt>What to watch for</dt><dd>Prompt injection that tries to make the model call tools, APIs or functions without permission.</dd>
+<dt>What to do</dt><dd>Check every tool call’s parameters against an allowlist before running it.</dd>
+<dt>Rule</dt><dd><code>PROMPT_INJ_10_TOOL_CALL_HIJACK</code></dd></dl>
+</div>
+</div></div>
+
+<section id="rules"><div class="w">
+<h2>{{total}} rules in {{topics}} topics</h2>
+<p>Each rule names an attack or risk and says how to defend against it. Open a topic, or search all of them.</p>
+<div id="finder" hidden><label class="find" for="q">Search the rules</label><input type="search" id="q" placeholder="For example: tool call" autocomplete="off"><p class="count" id="count" role="status"></p></div>
+<div id="list">
+{{rules}}
+</div>
+</div></section>
+
+<section id="use"><div class="w">
+<h2>Use it with your agent</h2>
+<div class="split">
+<div><h3>Claude Projects</h3>
+<ol class="steps"><li>Download <a href="https://github.com/FastBuilderAI/safesemantics/blob/main/safesemantics.md">safesemantics.md</a>, which holds every rule, and <a href="https://github.com/FastBuilderAI/safesemantics/blob/main/claude_plugin.md">claude_plugin.md</a>, which tells Claude how to use them.</li><li>Add both files to your project’s knowledge.</li><li>Ask Claude to check a prompt, tool or design against the rules.</li></ol></div>
+<div><h3>Coding agents</h3>
+<p>Save the rules in your repository:</p>
+<div class="snip"><pre><code>curl -O https://raw.githubusercontent.com/FastBuilderAI/safesemantics/main/safesemantics.md</code></pre></div>
+<p>Then add a line to your agent’s instructions file, such as <code>CLAUDE.md</code>:</p>
+<div class="snip"><pre><code>Before changing prompts, tools or retrieval code, check the matching rules in safesemantics.md.</code></pre></div></div>
+</div>
+<div class="note"><h3>What it does and doesn’t do</h3>
+<p>SafeSemantics gives your agent guidance. It doesn’t scan or block traffic by itself, and a model can still miss an attack or ignore a rule.</p>
+<p>Use it alongside controls that don’t depend on the model, such as limited permissions, validated inputs and human approval for risky actions. We don’t publish a detection rate, because we haven’t yet tested it on independent data.</p></div>
+</div></section>
+
+<section><div class="w">
+<h2>Add your own rules</h2>
+<p>Rules are plain JSON files in the <code>frameworks</code> folder. Add a file for the threats you care about, then run <code>generate.py</code> to rebuild <code>safesemantics.md</code>. It uses <a href="../">FastMemory</a> to group related rules into a graph.</p>
+<p><a href="https://github.com/FastBuilderAI/safesemantics">See the project on GitHub</a></p>
+</div></section>

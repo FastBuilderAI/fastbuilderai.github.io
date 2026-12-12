@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{name}}: {{tagline}}</title>
+<meta name="description" content="{{description}}">
+<meta property="og:title" content="{{name}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='7' fill='%23{{icon}}'/%3E%3Cpath d='M9 17l5 5 9-11' fill='none' stroke='white' stroke-width='3.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="{{theme}}">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="w">
+<a class="brand" href="#main">{{name}}</a>
+<nav aria-label="Main"><a href="#rules">Rules</a><a href="#use">Use it</a><a href="https://github.com/FastBuilderAI/{{repo}}">GitHub</a><a href="../">FastMemory</a></nav>
+</div></header>
+<main id="main">
+{{body}}
+</main>
+<footer><div class="w"><span>{{name}} by <a href="https://fastbuilder.ai">FastBuilder.AI</a>, MIT licensed</span><a href="../">FastMemory</a><a href="../{{other}}/">{{othername}}</a><a href="https://github.com/FastBuilderAI">GitHub organisation</a></div></footer>
+<script>
+(function(){
+var box=document.getElementById('q');if(!box)return;
+var groups=[].slice.call(document.querySelectorAll('#list details')),count=document.getElementById('count'),all=document.querySelectorAll('#list li').length;
+document.getElementById('finder').hidden=false;
+function show(){
+  var words=box.value.toLowerCase().split(/\s+/).filter(Boolean),n=0;
+  groups.forEach(function(g){
+    var head=g.querySelector('summary').textContent.toLowerCase(),hits=0;
+    g.querySelectorAll('li').forEach(function(li){
+      var t=head+' '+li.textContent.toLowerCase(),ok=words.every(function(w){return t.indexOf(w)>-1});
+      li.hidden=!ok;if(ok)hits++});
+    g.hidden=!hits;g.open=!!words.length&&hits>0;n+=hits});
+  count.textContent=!words.length?'':n?n+' of '+all+' rules match':'No rules match. Try a shorter or different word.';
+}
+box.addEventListener('input',show);show();
+})();
+</script>
+</body>
+</html>
