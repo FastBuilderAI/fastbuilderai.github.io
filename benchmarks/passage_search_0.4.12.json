@@ -1,0 +1,284 @@
+{
+ "fastmemory": "0.4.12",
+ "rank_bm25": "0.2.2",
+ "machine": "macOS-26.5-x86_64-i386-64bit",
+ "cpu": "i386",
+ "squad": [
+  {
+   "paragraphs": 300,
+   "questions": 600,
+   "build_s": 0.19,
+   "variants": {
+    "clean": {
+     "fastmemory": 0.9683,
+     "bm25": 0.9517,
+     "bm25_stemmed": 0.97,
+     "query_ms_p50": 0.038,
+     "query_ms_p95": 0.093,
+     "vs_bm25": [
+      13,
+      3,
+      0.021270751953125
+     ],
+     "vs_bm25_stemmed": [
+      4,
+      5,
+      1.0
+     ]
+    },
+    "typo_one_word": {
+     "fastmemory": 0.9567,
+     "bm25": 0.8933,
+     "bm25_stemmed": 0.93,
+     "query_ms_p50": 0.063,
+     "query_ms_p95": 0.122,
+     "vs_bm25": [
+      38,
+      0,
+      7.275957614183426e-12
+     ],
+     "vs_bm25_stemmed": [
+      18,
+      2,
+      0.0004024505615234375
+     ]
+    },
+    "typo_all_long_words": {
+     "fastmemory": 0.8933,
+     "bm25": 0.4267,
+     "bm25_stemmed": 0.4767,
+     "query_ms_p50": 0.161,
+     "query_ms_p95": 0.332,
+     "vs_bm25": [
+      283,
+      3,
+      6.2722699677553525e-80
+     ],
+     "vs_bm25_stemmed": [
+      252,
+      2,
+      2.2375276386023095e-72
+     ]
+    },
+    "keywords": {
+     "fastmemory": 0.8867,
+     "bm25": 0.8433,
+     "bm25_stemmed": 0.8867,
+     "query_ms_p50": 0.023,
+     "query_ms_p95": 0.074,
+     "vs_bm25": [
+      34,
+      8,
+      6.877111491121468e-05
+     ],
+     "vs_bm25_stemmed": [
+      7,
+      7,
+      1.0
+     ]
+    },
+    "keywords_typo": {
+     "fastmemory": 0.7717,
+     "bm25": 0.0467,
+     "bm25_stemmed": 0.0533,
+     "query_ms_p50": 0.211,
+     "query_ms_p95": 0.3,
+     "vs_bm25": [
+      436,
+      1,
+      2.468288961541841e-129
+     ],
+     "vs_bm25_stemmed": [
+      431,
+      0,
+      3.606632272572553e-130
+     ]
+    }
+   }
+  },
+  {
+   "paragraphs": 2000,
+   "questions": 2000,
+   "build_s": 1.8,
+   "variants": {
+    "clean": {
+     "fastmemory": 0.949,
+     "bm25": 0.9185,
+     "bm25_stemmed": 0.947,
+     "query_ms_p50": 0.069,
+     "query_ms_p95": 0.134,
+     "vs_bm25": [
+      75,
+      14,
+      3.0109103586376684e-11
+     ],
+     "vs_bm25_stemmed": [
+      24,
+      20,
+      0.651587827208914
+     ]
+    },
+    "typo_one_word": {
+     "fastmemory": 0.922,
+     "bm25": 0.829,
+     "bm25_stemmed": 0.8735,
+     "query_ms_p50": 0.13,
+     "query_ms_p95": 0.274,
+     "vs_bm25": [
+      202,
+      16,
+      3.6448692392221805e-42
+     ],
+     "vs_bm25_stemmed": [
+      118,
+      21,
+      1.3966293565787202e-17
+     ]
+    },
+    "typo_all_long_words": {
+     "fastmemory": 0.809,
+     "bm25": 0.33,
+     "bm25_stemmed": 0.3525,
+     "query_ms_p50": 0.374,
+     "query_ms_p95": 0.768,
+     "vs_bm25": [
+      967,
+      9,
+      6.745688193951709e-273
+     ],
+     "vs_bm25_stemmed": [
+      931,
+      18,
+      2.2183126452724844e-248
+     ]
+    },
+    "keywords": {
+     "fastmemory": 0.7325,
+     "bm25": 0.6845,
+     "bm25_stemmed": 0.708,
+     "query_ms_p50": 0.032,
+     "query_ms_p95": 0.082,
+     "vs_bm25": [
+      125,
+      29,
+      2.104006276646849e-15
+     ],
+     "vs_bm25_stemmed": [
+      92,
+      43,
+      2.9909603590126025e-05
+     ]
+    },
+    "keywords_typo": {
+     "fastmemory": 0.5845,
+     "bm25": 0.0155,
+     "bm25_stemmed": 0.024,
+     "query_ms_p50": 0.629,
+     "query_ms_p95": 1.009,
+     "vs_bm25": [
+      1138,
+      0,
+      0.0
+     ],
+     "vs_bm25_stemmed": [
+      1128,
+      7,
+      0.0
+     ]
+    }
+   }
+  }
+ ],
+ "beir": {
+  "scifact": {
+   "documents": 5183,
+   "queries": 300,
+   "build_s": 5.38,
+   "fastmemory": {
+    "ndcg@10": 0.7014,
+    "recall@10": 0.8208,
+    "ms_per_query": 0.39
+   },
+   "bm25": {
+    "ndcg@10": 0.6523,
+    "recall@10": 0.7757,
+    "ms_per_query": 16.2
+   },
+   "bm25_stemmed": {
+    "ndcg@10": 0.6898,
+    "recall@10": 0.822,
+    "ms_per_query": 10.97
+   },
+   "ndcg_diff_vs_bm25": [
+    0.0491,
+    0.0272,
+    0.0727
+   ],
+   "ndcg_diff_vs_bm25_stemmed": [
+    0.0116,
+    -0.0078,
+    0.0312
+   ]
+  },
+  "nfcorpus": {
+   "documents": 3633,
+   "queries": 323,
+   "build_s": 3.58,
+   "fastmemory": {
+    "ndcg@10": 0.3251,
+    "recall@10": 0.1535,
+    "ms_per_query": 0.49
+   },
+   "bm25": {
+    "ndcg@10": 0.3067,
+    "recall@10": 0.1523,
+    "ms_per_query": 3.0
+   },
+   "bm25_stemmed": {
+    "ndcg@10": 0.3276,
+    "recall@10": 0.1549,
+    "ms_per_query": 2.2
+   },
+   "ndcg_diff_vs_bm25": [
+    0.0184,
+    0.0067,
+    0.0309
+   ],
+   "ndcg_diff_vs_bm25_stemmed": [
+    -0.0025,
+    -0.0125,
+    0.0081
+   ]
+  },
+  "fiqa": {
+   "documents": 57638,
+   "queries": 648,
+   "build_s": 31.55,
+   "fastmemory": {
+    "ndcg@10": 0.2483,
+    "recall@10": 0.3041,
+    "ms_per_query": 2.28
+   },
+   "bm25": {
+    "ndcg@10": 0.2175,
+    "recall@10": 0.2784,
+    "ms_per_query": 216.48
+   },
+   "bm25_stemmed": {
+    "ndcg@10": 0.245,
+    "recall@10": 0.3047,
+    "ms_per_query": 133.68
+   },
+   "ndcg_diff_vs_bm25": [
+    0.0307,
+    0.0173,
+    0.0443
+   ],
+   "ndcg_diff_vs_bm25_stemmed": [
+    0.0033,
+    -0.009,
+    0.0156
+   ]
+  }
+ }
+}

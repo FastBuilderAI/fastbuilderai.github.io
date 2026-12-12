@@ -23,7 +23,7 @@
 <h1>Graph memory for AI agents, without embeddings</h1>
 <p class="lead">FastMemory turns text into a graph of functions, the data they touch, who may use them and what they trigger. Your agent asks a question and gets back the related block, not a loose chunk.</p>
 <div class="btns"><a class="btn p" href="#install">Install FastMemory</a><a class="btn" href="#results">See the results</a></div>
-<p class="mute">MIT licensed. Version 0.4.11 is on <a href="https://crates.io/crates/fastmemory">crates.io</a> and <a href="https://pypi.org/project/fastmemory/">PyPI</a>.</p>
+<p class="mute">MIT licensed. Version 0.4.12 is on <a href="https://crates.io/crates/fastmemory">crates.io</a> and <a href="https://pypi.org/project/fastmemory/">PyPI</a>.</p>
 </div>
 <figure>
 <svg viewBox="0 0 560 390" role="img" aria-labelledby="gt gd"><title id="gt">A FastMemory graph for a login service</title><desc id="gd">Two blocks. Validate_Token connects to Role_Admin, User_Login and session_uuid. Revoke_Token connects to session_uuid and User_Logout. The shared session_uuid data links the two blocks.</desc>
@@ -47,7 +47,7 @@
 <div><dt>A typed memory graph</dt><dd>Every node is a Component, Block, Function, Data, Access or Event, so agents can tell an action from the data it needs and the role it requires.</dd></div>
 <div><dt>Search that says how it matched</dt><dd>Each result reports its stage (exact, substring, stem or fuzzy), any spelling corrections, its term coverage and a confidence score.</dd></div>
 <div><dt>A signal for when to stop guessing</dt><dd>When nothing matches well enough, a <code>handoff</code> flag tells the agent to ask or look elsewhere.</dd></div>
-<div><dt>Tolerance for typos</dt><dd>“manger aproved” finds the passage about manager approval. Very short or badly misspelled words may still miss, and the result says so.</dd></div>
+<div><dt>Tolerance for typos</dt><dd>“manger aproved” finds the passage about manager approval, and one correct word doesn’t switch off help for the others. Badly misspelled words may still miss, and the result says so.</dd></div>
 <div><dt>Repeatable clustering</dt><dd>Built-in Louvain community detection groups related nodes. The same input gives the same blocks on every run.</dd></div>
 <div><dt>No embeddings to manage</dt><dd>Search uses words, stems and fuzzy matching. There is no embedding model or vector database to run.</dd></div>
 <div><dt>Small enough to embed</dt><dd>Turn off the default Rust features and you get the core with no network code and no async runtime.</dd></div>
@@ -142,21 +142,29 @@ curl "http://localhost:16743/query?q=token"</code></pre></div>
 </div></section>
 
 <section id="results"><div class="w">
-<h2>Measured results, losses included</h2>
-<p>FastMemory’s clearest advantage is misspelled queries. With misspelled keywords it found the right passage in its top five 65.8% of the time, against 5.2% for BM25, the standard keyword-search baseline. On clean and keyword queries BM25 is level or ahead.</p>
+<h2>Measured results, ties and losses included</h2>
+<p>FastMemory 0.4.12 beats BM25, the standard keyword-search baseline, on every query style we tested. Its clearest advantage is misspelled queries: with misspelled keywords over 2,000 paragraphs, it found the right passage in its top five 58.5% of the time, against 1.6% for BM25.</p>
 <div class="scroll"><table class="bench">
-<caption>Recall@5 on SQuAD v1.1 validation, FastMemory 0.4.10 against BM25 (<code>rank_bm25</code> Okapi). Higher is better.</caption>
+<caption>Recall@5 on SQuAD v1.1 validation. “Stemmed” is BM25 with stopwords removed and word endings stripped, a stronger baseline. The result compares FastMemory with stemmed BM25.</caption>
 <thead>
-<tr><th scope="col" rowspan="2">Query style</th><th scope="colgroup" colspan="3">300 paragraphs, 600 questions</th><th scope="colgroup" colspan="3">2,000 paragraphs, 2,000 questions</th></tr>
-<tr><th scope="col">FastMemory</th><th scope="col">BM25</th><th scope="col">Result</th><th scope="col">FastMemory</th><th scope="col">BM25</th><th scope="col">Result</th></tr>
+<tr><th scope="col" rowspan="2">Query style</th><th scope="colgroup" colspan="4">300 paragraphs, 600 questions</th><th scope="colgroup" colspan="4">2,000 paragraphs, 2,000 questions</th></tr>
+<tr><th scope="col">FastMemory</th><th scope="col">BM25</th><th scope="col">Stemmed</th><th scope="col">Result</th><th scope="col">FastMemory</th><th scope="col">BM25</th><th scope="col">Stemmed</th><th scope="col">Result</th></tr>
 </thead><tbody>
-<tr><th scope="row">Misspelled keywords</th><td><b>0.658</b></td><td>0.052</td><td><span class="r win">Win</span></td><td><b>0.499</b></td><td>0.015</td><td><span class="r win">Win</span></td></tr>
-<tr><th scope="row">Every long word misspelled</th><td><b>0.580</b></td><td>0.427</td><td><span class="r win">Win</span></td><td><b>0.436</b></td><td>0.330</td><td><span class="r win">Win</span></td></tr>
-<tr><th scope="row">One misspelled word</th><td>0.893</td><td>0.893</td><td><span class="r tie">No clear difference</span></td><td>0.825</td><td>0.829</td><td><span class="r tie">No clear difference</span></td></tr>
-<tr><th scope="row">Clean question</th><td>0.938</td><td>0.952</td><td><span class="r tie">No clear difference</span></td><td>0.903</td><td><b>0.919</b></td><td><span class="r loss">Loss</span></td></tr>
-<tr><th scope="row">Keywords only</th><td>0.808</td><td><b>0.843</b></td><td><span class="r loss">Loss</span></td><td>0.657</td><td><b>0.684</b></td><td><span class="r loss">Loss</span></td></tr>
+<tr><th scope="row">Misspelled keywords</th><td><b>0.772</b></td><td>0.047</td><td>0.053</td><td><span class="r win">Win</span></td><td><b>0.585</b></td><td>0.016</td><td>0.024</td><td><span class="r win">Win</span></td></tr>
+<tr><th scope="row">Every long word misspelled</th><td><b>0.893</b></td><td>0.427</td><td>0.477</td><td><span class="r win">Win</span></td><td><b>0.809</b></td><td>0.330</td><td>0.353</td><td><span class="r win">Win</span></td></tr>
+<tr><th scope="row">One misspelled word</th><td><b>0.957</b></td><td>0.893</td><td>0.930</td><td><span class="r win">Win</span></td><td><b>0.922</b></td><td>0.829</td><td>0.874</td><td><span class="r win">Win</span></td></tr>
+<tr><th scope="row">Keywords only</th><td>0.887</td><td>0.843</td><td>0.887</td><td><span class="r tie">Tie</span></td><td><b>0.733</b></td><td>0.685</td><td>0.708</td><td><span class="r win">Win</span></td></tr>
+<tr><th scope="row">Clean question</th><td>0.968</td><td>0.952</td><td>0.970</td><td><span class="r tie">Tie</span></td><td>0.949</td><td>0.919</td><td>0.947</td><td><span class="r tie">Tie</span></td></tr>
 </tbody></table></div>
-<p class="mute">Wins and losses are significant at p &lt; 0.01 on an exact paired McNemar test. The <a href="https://github.com/mahabodi/mahabodi/blob/main/research/bench_retrieval_fastmemory.py">benchmark script</a> and per-question results are public.</p>
+<p class="mute">Wins are significant at p &lt; 0.001 on an exact paired McNemar test. Every lead over plain BM25 is significant too (p = 0.02 for clean questions at 300 paragraphs, p &lt; 0.001 elsewhere). The search was tuned on SQuAD’s training questions, not these.</p>
+<div class="scroll"><table class="bench">
+<caption>Ranking quality (nDCG@10) on three BEIR test sets. Higher is better.</caption>
+<thead><tr><th scope="col">Dataset</th><th scope="col">Documents</th><th scope="col">FastMemory</th><th scope="col">BM25</th><th scope="col">Stemmed BM25</th></tr></thead><tbody>
+<tr><th scope="row">SciFact, science claims</th><td>5,183</td><td>0.701</td><td>0.652</td><td>0.690 (tie)</td></tr>
+<tr><th scope="row">NFCorpus, medicine</th><td>3,633</td><td>0.325</td><td>0.307</td><td>0.328 (tie)</td></tr>
+<tr><th scope="row">FiQA, finance</th><td>57,638</td><td>0.248</td><td>0.218</td><td>0.245 (tie)</td></tr>
+</tbody></table></div>
+<p class="mute">These compare FastMemory with keyword search. Embedding models and rerankers were not part of the test. Run it yourself with the <a href="benchmarks/passage_search.py">benchmark script</a>, or see the <a href="benchmarks/passage_search_0.4.12.json">full results</a>.</p>
 <h3 style="margin-top:2.75rem">BEAM: early results on long conversations</h3>
 <p>BEAM tests whether an agent can answer questions about very long conversation histories. In a small run of 20 questions per size, FastMemory scored higher than Hindsight’s published results at 100K and 500K tokens, level at 1M and lower at 10M.</p>
 <div class="scroll"><table class="bench">
@@ -169,7 +177,7 @@ curl "http://localhost:16743/query?q=token"</code></pre></div>
 </tbody></table></div>
 <p class="mute">We ran the FastMemory tests ourselves in April 2026. They use far fewer questions than Hindsight’s, so they are not a ranking, and the final figures have not been independently reproduced or accepted on the leaderboard. See the <a href="https://github.com/hindsightai/agent-memory-benchmark/pull/8">open pull request</a> for the code and review, and <a href="https://github.com/hindsightai/agent-memory-benchmark/tree/HEAD/outputs/beam/hindsight/single-query">Hindsight’s published runs</a>.</p>
 <div class="split">
-<div><h3>Speed</h3><p>On an Apple M2 Pro, the median query took 0.05 ms over 300 paragraphs and 0.15 ms over 2,000. Misspelled keywords took 0.5 to 1.7 ms.</p></div>
+<div><h3>Speed</h3><p>On an Intel Core i9-9980HK, the median query over 2,000 paragraphs took 0.03 to 0.13 ms, or up to 0.63 ms when every long word was misspelled. Building a memory of 57,638 documents took 32 seconds.</p></div>
 <div><h3>In production</h3><p>A private deployment serves summaries of 444,789 PubChem compounds from 0.91 GB of PostgreSQL storage. The service itself uses 78 to 89 MB of memory. Because the deployment is private, these figures can’t be checked independently.</p></div>
 </div>
 <div class="note"><h3>State-of-the-art claims are being re-tested</h3>
