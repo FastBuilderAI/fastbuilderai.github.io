@@ -89,7 +89,7 @@ header{position:static}header .w{flex-wrap:wrap;gap:.1rem 1.1rem;padding-top:.6r
 <h1>Graph memory for AI agents, without embeddings</h1>
 <p class="lead">FastMemory turns text into a graph of functions, the data they touch, who may use them and what they trigger. Your agent asks a question and gets back the related block, not a loose chunk.</p>
 <div class="btns"><a class="btn p" href="#install">Install FastMemory</a><a class="btn" href="#results">See the results</a></div>
-<p class="mute">MIT licensed. Version 0.4.10 is on <a href="https://crates.io/crates/fastmemory">crates.io</a> and <a href="https://pypi.org/project/fastmemory/">PyPI</a>.</p>
+<p class="mute">MIT licensed. Version 0.4.11 is on <a href="https://crates.io/crates/fastmemory">crates.io</a> and <a href="https://pypi.org/project/fastmemory/">PyPI</a>.</p>
 </div>
 <figure>
 <svg viewBox="0 0 560 390" role="img" aria-labelledby="gt gd"><title id="gt">A FastMemory graph for a login service</title><desc id="gd">Two blocks. Validate_Token connects to Role_Admin, User_Login and session_uuid. Revoke_Token connects to session_uuid and User_Logout. The shared session_uuid data links the two blocks.</desc>
@@ -144,7 +144,7 @@ result = json.loads(memory.search("manger aproved", 5))
 
 result["stage"]             # "fuzzy"
 result["hits"][0]["text"]   # "Travel over $500 must be approved by a manager."</code></pre></div>
-<p>To build a graph from plain sentences, also install <code>nltk</code> and pass the concepts you care about. The first call downloads NLTK’s language data.</p>
+<p>To build a graph from plain sentences, install the NLTK extra with <code>pip install "fastmemory[nltk]"</code> and pass the concepts you care about. The first call downloads NLTK’s language data.</p>
 <div class="snip"><pre><code>graph = fastmemory.process_markdown(
     "The auth service validates the session token. "
     "The login page creates the session token.",
@@ -177,6 +177,7 @@ fn main() {
 <p>Then build the graph, or ask it a question:</p>
 <div class="snip"><pre><code>fastmemory build memory.md
 fastmemory query memory.md token</code></pre></div>
+<p>To use a whole folder of Markdown files, replace the file name with <code>--data</code> and the folder’s path.</p>
 </div>
 <div class="panel" role="tabpanel" id="p-mcp" aria-labelledby="t-mcp">
 <p>The command-line tool includes a Model Context Protocol server that runs over stdio. It exposes one tool, <code>query_memory</code>, which returns the blocks that match a keyword or entity.</p>
