@@ -1,0 +1,35 @@
+{
+ "benchmark": "T2-RAGBench",
+ "metric": "Number Match",
+ "status": "self-reported",
+ "date": "2026-12-12",
+ "fastmemory": "0.4.13",
+ "model": "openai/gpt-oss-120b:coreweave, medium reasoning",
+ "best_on_leaderboard_2026_12_12": {
+  "FinQA": 78.1,
+  "ConvFinQA": 84.4,
+  "TAT-DQA": 73.5,
+  "weighted": 76.8
+ },
+ "subsets": {
+  "FinQA": {
+   "questions": 8281,
+   "correct": 6316,
+   "number_match": 76.27,
+   "margin_95": 0.92
+  },
+  "ConvFinQA": {
+   "questions": 3458,
+   "correct": 2986,
+   "number_match": 86.35,
+   "margin_95": 1.14
+  },
+  "TAT-DQA": {
+   "questions": 11349,
+   "correct": 8922,
+   "number_match": 78.61,
+   "margin_95": 0.75
+  }
+ },
+ "weighted_number_match": 78.93
+}
