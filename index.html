@@ -23,7 +23,7 @@
 <h1>Graph memory for AI agents, without embeddings</h1>
 <p class="lead">FastMemory turns text into a graph of functions, the data they touch, who may use them and what they trigger. Your agent asks a question and gets back the related block, not a loose chunk.</p>
 <div class="btns"><a class="btn p" href="#install">Install FastMemory</a><a class="btn" href="#results">See the results</a></div>
-<p class="mute">MIT licensed. Version 0.4.12 is on <a href="https://crates.io/crates/fastmemory">crates.io</a> and <a href="https://pypi.org/project/fastmemory/">PyPI</a>.</p>
+<p class="mute">MIT licensed. Version 0.4.13 is on <a href="https://crates.io/crates/fastmemory">crates.io</a> and <a href="https://pypi.org/project/fastmemory/">PyPI</a>.</p>
 </div>
 <figure>
 <svg viewBox="0 0 560 390" role="img" aria-labelledby="gt gd"><title id="gt">A FastMemory graph for a login service</title><desc id="gd">Two blocks. Validate_Token connects to Role_Admin, User_Login and session_uuid. Revoke_Token connects to session_uuid and User_Logout. The shared session_uuid data links the two blocks.</desc>
@@ -49,6 +49,7 @@
 <div><dt>A signal for when to stop guessing</dt><dd>When nothing matches well enough, a <code>handoff</code> flag tells the agent to ask or look elsewhere.</dd></div>
 <div><dt>Tolerance for typos</dt><dd>“manger aproved” finds the passage about manager approval, and one correct word doesn’t switch off help for the others. Badly misspelled words may still miss, and the result says so.</dd></div>
 <div><dt>Repeatable clustering</dt><dd>Built-in Louvain community detection groups related nodes. The same input gives the same blocks on every run.</dd></div>
+<div><dt>Labels that narrow the search</dt><dd>Tag a document with its company, year, product or team. A question that names one searches those documents first.</dd></div>
 <div><dt>No embeddings to manage</dt><dd>Search uses words, stems and fuzzy matching. There is no embedding model or vector database to run.</dd></div>
 <div><dt>Small enough to embed</dt><dd>Turn off the default Rust features and you get the core with no network code and no async runtime.</dd></div>
 <div><dt>Telemetry only if you opt in</dt><dd>Nothing is sent unless you set a license key or <code>FASTMEMORY_TELEMETRY=1</code>.</dd></div>
@@ -143,6 +144,17 @@ curl "http://localhost:16743/query?q=token"</code></pre></div>
 
 <section id="results"><div class="w">
 <h2>Measured results, ties and losses included</h2>
+<h3 style="margin-top:1.5rem">T²-RAGBench: the best published search scores we know of</h3>
+<p>T²-RAGBench asks 23,088 questions about financial reports. FastMemory 0.4.13 ranks the right page higher than any entry on the public leaderboard, on all three subsets, without embeddings or a reranker.</p>
+<div class="scroll"><table class="bench">
+<caption>MRR@3, which rewards ranking the right page first. Leaderboard as of 12 December 2026.</caption>
+<thead><tr><th scope="col">Subset</th><th scope="col">Questions</th><th scope="col">FastMemory</th><th scope="col">Best on leaderboard</th></tr></thead><tbody>
+<tr><th scope="row">FinQA</th><td>8,281</td><td><b>91.6</b></td><td>90.3</td></tr>
+<tr><th scope="row">ConvFinQA</th><td>3,458</td><td><b>91.6</b></td><td>87.9</td></tr>
+<tr><th scope="row">TAT-DQA</th><td>11,349</td><td><b>77.7</b></td><td>69.7</td></tr>
+</tbody></table></div>
+<p class="mute">Self-reported: we ran these ourselves, and nobody outside has checked them. They measure finding the page, not answering the question, which is what the <a href="https://t2ragbench.demo.hcds.uni-hamburg.de/">leaderboard</a> ranks by. Each page is labelled with the company, ticker and year given in the dataset. We tuned on 2,400 training questions; without them the scores change by about 0.1. See the <a href="benchmarks/t2_ragbench.py">script</a> and <a href="benchmarks/t2_ragbench_0.4.13.json">full results</a>.</p>
+<h3 style="margin-top:2.75rem">Against keyword search</h3>
 <p>FastMemory 0.4.12 beats BM25, the standard keyword-search baseline, on every query style we tested. Its clearest advantage is misspelled queries: with misspelled keywords over 2,000 paragraphs, it found the right passage in its top five 58.5% of the time, against 1.6% for BM25.</p>
 <div class="scroll"><table class="bench">
 <caption>Recall@5 on SQuAD v1.1 validation. “Stemmed” is BM25 with stopwords removed and word endings stripped, a stronger baseline. The result compares FastMemory with stemmed BM25.</caption>

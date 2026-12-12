@@ -1,0 +1,81 @@
+{
+ "fastmemory": "0.4.13",
+ "subsets": {
+  "FinQA": {
+   "pages": 2789,
+   "all": {
+    "questions": 8281,
+    "mrr@3": 91.59,
+    "ci95": [
+     91.1,
+     92.1
+    ],
+    "recall@3": 97.25,
+    "hit@1": 86.72
+   },
+   "held_out": {
+    "questions": 7081,
+    "mrr@3": 91.66,
+    "ci95": [
+     91.12,
+     92.2
+    ],
+    "recall@3": 97.26,
+    "hit@1": 86.82
+   },
+   "build_s": 27.8,
+   "query_ms_p50": 2.73
+  },
+  "ConvFinQA": {
+   "pages": 1806,
+   "all": {
+    "questions": 3458,
+    "mrr@3": 91.6,
+    "ci95": [
+     90.84,
+     92.34
+    ],
+    "recall@3": 97.54,
+    "hit@1": 86.47
+   },
+   "held_out": {
+    "questions": 3458,
+    "mrr@3": 91.6,
+    "ci95": [
+     90.84,
+     92.34
+    ],
+    "recall@3": 97.54,
+    "hit@1": 86.47
+   },
+   "build_s": 15.9,
+   "query_ms_p50": 1.63
+  },
+  "TAT-DQA": {
+   "pages": 2723,
+   "all": {
+    "questions": 11349,
+    "mrr@3": 77.73,
+    "ci95": [
+     77.1,
+     78.36
+    ],
+    "recall@3": 90.01,
+    "hit@1": 67.42
+   },
+   "held_out": {
+    "questions": 10149,
+    "mrr@3": 77.62,
+    "ci95": [
+     76.94,
+     78.3
+    ],
+    "recall@3": 89.82,
+    "hit@1": 67.38
+   },
+   "build_s": 23.1,
+   "query_ms_p50": 3.2
+  }
+ },
+ "weighted_mrr@3": 84.78
+}
