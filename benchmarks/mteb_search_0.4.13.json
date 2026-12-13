@@ -1,0 +1,56 @@
+{
+ "status": "self-reported",
+ "fastmemory": "0.4.13",
+ "metric": "nDCG@10, MTEB's main score",
+ "date": "2026-12-13",
+ "tasks": {
+  "LEMBQMSumRetrieval": {
+   "queries": 1527,
+   "fastmemory": 0.8781,
+   "best_published": {
+    "score": 0.8323,
+    "system": "mteb/baseline-bm25s"
+   },
+   "best_embedding_model": {
+    "score": 0.8102,
+    "system": "DataScience-UIBK/uibk-embedding-v1"
+   },
+   "systems_published": 187,
+   "paired_vs_bm25_rerun": {
+    "bm25": 0.8324,
+    "difference": 0.0457,
+    "ci95": [
+     0.0319,
+     0.0596
+    ],
+    "p_sign_flip": 0.0001,
+    "better": 295,
+    "worse": 146
+   }
+  },
+  "GerDaLIRSmall": {
+   "queries": 12234,
+   "fastmemory": 0.6053,
+   "best_published": {
+    "score": 0.5944,
+    "system": "mteb/baseline-bm25s"
+   },
+   "best_embedding_model": {
+    "score": 0.5469,
+    "system": "Hanno-Labs/dinghy-law-8b-v1"
+   },
+   "systems_published": 183,
+   "paired_vs_bm25_rerun": {
+    "bm25": 0.5925,
+    "difference": 0.0128,
+    "ci95": [
+     0.0085,
+     0.017
+    ],
+    "p_sign_flip": 0.0001,
+    "better": 2267,
+    "worse": 1937
+   }
+  }
+ }
+}

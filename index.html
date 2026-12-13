@@ -164,6 +164,15 @@ curl "http://localhost:16743/query?q=token"</code></pre></div>
 <tr><th scope="row">Overall, all three subsets</th><td>23,088</td><td><b>78.9</b></td><td>76.8</td></tr>
 </tbody></table></div>
 <p class="mute">Self-reported: we ran these ourselves, and nobody outside has checked them. The best <a href="https://t2ragbench.demo.hcds.uni-hamburg.de/">leaderboard</a> entry uses a different model, Claude Sonnet 5.5, so this compares whole systems, not search alone. It leads on the third subset, FinQA. We chose the model and prompt on 600 training questions; without them the overall score is the same. See the <a href="benchmarks/t2_ragbench_answers.py">script</a>, <a href="benchmarks/t2_ragbench_answers_0.4.13.json">results</a> and <a href="benchmarks/t2_ragbench_answers_0.4.13.jsonl.gz">every answer</a>.</p>
+<h3 style="margin-top:2.75rem">MTEB: the best published search scores on two tasks</h3>
+<p>On two search tasks in MTEB, the Massive Text Embedding Benchmark, FastMemory 0.4.13 ranks documents better than every published result, including 180 or more embedding models.</p>
+<div class="scroll"><table class="bench">
+<caption>nDCG@10, MTEB’s main score for these tasks. Higher is better. Published results as of 12 December 2026.</caption>
+<thead><tr><th scope="col">Task</th><th scope="col">Queries</th><th scope="col">FastMemory</th><th scope="col">Best published</th><th scope="col">Best embedding model</th></tr></thead><tbody>
+<tr><th scope="row">LEMBQMSumRetrieval: meeting transcripts (LongEmbed)</th><td>1,527</td><td><b>0.878</b></td><td>0.832 (BM25)</td><td>0.810</td></tr>
+<tr><th scope="row">GerDaLIRSmall: German legal cases</th><td>12,234</td><td><b>0.605</b></td><td>0.594 (BM25)</td><td>0.547</td></tr>
+</tbody></table></div>
+<p class="mute">Self-reported: we ran these ourselves with MTEB’s own evaluator, and nobody outside has checked them. FastMemory used default settings with no tuning. Against BM25 rerun on the same queries, it ranks better by 0.046 (95% interval 0.032 to 0.060) and 0.013 (0.009 to 0.017). Other systems’ scores are from <a href="https://github.com/embeddings-benchmark/results">MTEB’s published results</a>. See the <a href="benchmarks/mteb_search.py">script</a>, <a href="benchmarks/mteb_search_0.4.13.json">results</a> and the top ten documents for every query (<a href="benchmarks/mteb_LEMBQMSumRetrieval_0.4.13_top10.jsonl.gz">QMSum</a>, <a href="benchmarks/mteb_GerDaLIRSmall_0.4.13_top10.jsonl.gz">GerDaLIRSmall</a>).</p>
 <h3 style="margin-top:2.75rem">Against keyword search</h3>
 <p>FastMemory 0.4.12 beats BM25, the standard keyword-search baseline, on every query style we tested. Its clearest advantage is misspelled queries: with misspelled keywords over 2,000 paragraphs, it found the right passage in its top five 58.5% of the time, against 1.6% for BM25.</p>
 <div class="scroll"><table class="bench">
