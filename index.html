@@ -187,24 +187,13 @@ curl "http://localhost:16743/query?q=token"</code></pre></div>
 <tr><th scope="row">FiQA, finance</th><td>57,638</td><td>0.248</td><td>0.218</td><td>0.245 (tie)</td></tr>
 </tbody></table></div>
 <p class="mute">These compare FastMemory with keyword search. Embedding models and rerankers were not part of the test. Run it yourself with the <a href="benchmarks/passage_search.py">benchmark script</a>, or see the <a href="benchmarks/passage_search_0.4.12.json">full results</a>.</p>
-<h3 style="margin-top:2.75rem">BEAM: early results on long conversations</h3>
-<p>BEAM tests whether an agent can answer questions about very long conversation histories. In a small run of 20 questions per size, FastMemory scored higher than Hindsight’s published results at 100K and 500K tokens, level at 1M and lower at 10M.</p>
-<div class="scroll"><table class="bench">
-<caption>BEAM accuracy in the Agent Memory Benchmark harness. Higher is better.</caption>
-<thead><tr><th scope="col">History size</th><th scope="col">FastMemory, 20 questions</th><th scope="col">Hindsight, full question set</th></tr></thead><tbody>
-<tr><th scope="row">100K tokens</th><td>80.2%</td><td>73.4% (400 questions)</td></tr>
-<tr><th scope="row">500K tokens</th><td>74.6%</td><td>71.1% (700 questions)</td></tr>
-<tr><th scope="row">1M tokens</th><td>73.9%</td><td>73.9% (700 questions)</td></tr>
-<tr><th scope="row">10M tokens</th><td>58.2%</td><td>64.1% (200 questions)</td></tr>
-</tbody></table></div>
-<p class="mute">We ran the FastMemory tests ourselves in April 2026. They use far fewer questions than Hindsight’s, so they are not a ranking, and the final figures have not been independently reproduced or accepted on the leaderboard. See the <a href="https://github.com/hindsightai/agent-memory-benchmark/pull/8">open pull request</a> for the code and review, and <a href="https://github.com/hindsightai/agent-memory-benchmark/tree/HEAD/outputs/beam/hindsight/single-query">Hindsight’s published runs</a>.</p>
 <div class="split">
 <div><h3>Speed</h3><p>On an Intel Core i9-9980HK, the median query over 2,000 paragraphs took 0.03 to 0.13 ms, or up to 0.63 ms when every long word was misspelled. Building a memory of 57,638 documents took 32 seconds.</p></div>
 <div><h3>In production</h3><p>A private deployment serves summaries of 444,789 PubChem compounds from 0.91 GB of PostgreSQL storage. The service itself uses 78 to 89 MB of memory. Because the deployment is private, these figures can’t be checked independently.</p></div>
 </div>
 <div class="note"><h3>State-of-the-art claims are being re-tested</h3>
 <p>Earlier FastMemory results, including the matrix on <a href="https://huggingface.co/fastbuilderai">Hugging Face</a> covering FinanceBench, FRAMES and LexGLUE, have been withdrawn until they can be reproduced. That includes the 100% score at 10M tokens, which came from a synthetic test and not from BEAM itself. Please don’t cite them as verified.</p>
-<p>A pre-registered clustering benchmark against Leiden, Infomap and Louvain is under way. This page highlights selected results, not every benchmark we run.</p></div>
+<p>A pre-registered clustering benchmark against Leiden, Infomap and Louvain is under way, and we will publish its results whether they are wins or losses. Otherwise, this page highlights selected results, not every benchmark we run.</p></div>
 </div></section>
 </main>
 <footer><div class="w"><span>FastMemory by <a href="https://fastbuilder.ai">FastBuilder.AI</a>, MIT licensed</span><a href="https://github.com/FastBuilderAI">GitHub organisation</a><a href="https://huggingface.co/fastbuilderai">Hugging Face</a></div></footer>
