@@ -23,7 +23,7 @@
 <h1>Graph memory for AI agents, without embeddings</h1>
 <p class="lead">FastMemory turns text into a graph of functions, the data they touch, who may use them and what they trigger. Your agent asks a question and gets back the related block, not a loose chunk.</p>
 <div class="btns"><a class="btn p" href="#install">Install FastMemory</a><a class="btn" href="#results">See the results</a></div>
-<p class="mute">MIT licensed. Version 0.4.13 is on <a href="https://crates.io/crates/fastmemory">crates.io</a> and <a href="https://pypi.org/project/fastmemory/">PyPI</a>.</p>
+<p class="mute">MIT licensed. Version 0.4.15 is on <a href="https://crates.io/crates/fastmemory">crates.io</a> and <a href="https://pypi.org/project/fastmemory/">PyPI</a>.</p>
 </div>
 <figure>
 <svg viewBox="0 0 560 390" role="img" aria-labelledby="gt gd"><title id="gt">A FastMemory graph for a login service</title><desc id="gd">Two blocks. Validate_Token connects to Role_Admin, User_Login and session_uuid. Revoke_Token connects to session_uuid and User_Logout. The shared session_uuid data links the two blocks.</desc>
@@ -144,6 +144,7 @@ curl "http://localhost:16743/query?q=token"</code></pre></div>
 
 <section id="results"><div class="w">
 <h2>Measured results</h2>
+<p>FastMemory has the best published score we know of on eight measures, each on the benchmark’s full question set: finding the right page on all three T²-RAGBench subsets, answering ConvFinQA and TAT-DQA questions with an open model, and search on three MTEB tasks. All are self-reported, with the code and results linked below.</p>
 <h3 style="margin-top:1.5rem">T²-RAGBench: the best published search scores we know of</h3>
 <p>T²-RAGBench asks 23,088 questions about financial reports. FastMemory 0.4.13 ranks the right page higher than any entry on the public leaderboard, on all three subsets, without embeddings or a reranker.</p>
 <div class="scroll"><table class="bench">
@@ -201,7 +202,7 @@ curl "http://localhost:16743/query?q=token"</code></pre></div>
 <div><h3>Speed</h3><p>On an Intel Core i9-9980HK, the median query over 2,000 paragraphs took 0.03 to 0.13 ms, or up to 0.63 ms when every long word was misspelled. Building a memory of 57,638 documents took 32 seconds.</p></div>
 <div><h3>In production</h3><p>A private deployment serves summaries of 444,789 PubChem compounds from 0.91 GB of PostgreSQL storage. The service itself uses 78 to 89 MB of memory. Because the deployment is private, these figures can’t be checked independently.</p></div>
 </div>
-<div class="note"><h3>State-of-the-art claims are being re-tested</h3>
+<div class="note"><h3>Earlier claims were withdrawn</h3>
 <p>Earlier FastMemory results, including the matrix on <a href="https://huggingface.co/fastbuilderai">Hugging Face</a> covering FinanceBench, FRAMES and LexGLUE, have been withdrawn until they can be reproduced. That includes the 100% score at 10M tokens, which came from a synthetic test and not from BEAM itself. Please don’t cite them as verified.</p>
 <p>A pre-registered clustering benchmark against Leiden, Infomap and Louvain is under way, and we will publish its results whether they are wins or losses. Otherwise, this page highlights selected results, not every benchmark we run.</p></div>
 </div></section>
