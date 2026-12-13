@@ -1,10 +1,9 @@
 """FastMemory on MTEB search tasks, scored by MTEB's own evaluator.
 
-    pip install fastmemory==0.4.13 mteb
-    python mteb_search.py LEMBQMSumRetrieval GerDaLIRSmall
+    pip install fastmemory==0.4.14 mteb
+    python mteb_search.py LEMBQMSumRetrieval GerDaLIRSmall GerDaLIR
 
-FastMemory runs with default settings and no tuning. Each document is indexed as its title and text, and documents are
-ranked by their best paragraph. Results are written to results/ in MTEB's format, rankings to predictions/.
+FastMemory runs with default settings and no tuning. Each document is indexed as its title and text. Results are written to results/ in MTEB's format, rankings to predictions/.
 """
 import json
 import string
