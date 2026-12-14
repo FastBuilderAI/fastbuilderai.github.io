@@ -23,7 +23,7 @@
 <h1>Graph memory for AI agents. No embeddings required</h1>
 <p class="lead">FastMemory turns text into a graph of functions, the data they touch, who may use them and what they trigger. Your agent asks a question and gets back the related block, not a loose chunk.</p>
 <div class="btns"><a class="btn p" href="#install">Install FastMemory</a><a class="btn" href="#results">See the results</a></div>
-<p class="mute">MIT licensed. Version 0.4.15 is on <a href="https://crates.io/crates/fastmemory">crates.io</a> and <a href="https://pypi.org/project/fastmemory/">PyPI</a>.</p>
+<p class="mute">MIT licensed. Version 0.5.0 is on <a href="https://crates.io/crates/fastmemory">crates.io</a> and <a href="https://pypi.org/project/fastmemory/">PyPI</a>. New in 0.5.0: optional hybrid search that adds an embedding model to keyword search (<code>pip install "fastmemory[embed]"</code>); the default search still needs no embeddings.</p>
 </div>
 <figure>
 <svg viewBox="0 0 560 390" role="img" aria-labelledby="gt gd"><title id="gt">A FastMemory graph for a login service</title><desc id="gd">Two blocks. Validate_Token connects to Role_Admin, User_Login and session_uuid. Revoke_Token connects to session_uuid and User_Logout. The shared session_uuid data links the two blocks.</desc>
